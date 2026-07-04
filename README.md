@@ -2,8 +2,7 @@
 
 Personal project exploring vehicle routing optimization, motivated by hands-on
 route-planning experience during a supply chain operations internship. **This
-is a new, independent tool — it is not the system used at that internship,
-was not deployed there, and did not exist at the time.**
+is a new, independent tool
 
 Given a list of stops, it computes an optimized visiting order (nearest-neighbor
 construction + 2-opt local search) and compares it against a naive baseline
