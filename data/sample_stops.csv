@@ -1,0 +1,10 @@
+name,lat,lon,demand,zone
+Depot,40.7128,-74.0060,0,Zone A
+Stop 1,40.7228,-74.0000,2,Zone A
+Stop 2,40.7300,-73.9950,1,Zone A
+Stop 3,40.7180,-73.9900,3,Zone A
+Stop 4,40.7050,-73.9980,1,Zone A
+Stop 5,40.7000,-74.0100,2,Zone A
+Stop 6,40.7150,-74.0150,1,Zone A
+Stop 7,40.7250,-74.0120,2,Zone A
+Stop 8,40.7080,-74.0050,1,Zone A
