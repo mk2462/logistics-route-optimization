@@ -44,10 +44,11 @@ source .venv/bin/activate
 python -m pytest tests/ -v
 ```
 
-13 tests covering: haversine distance correctness, the optimization heuristic
+22 tests covering: haversine distance correctness, the optimization heuristic
 (every stop visited exactly once, 2-opt never increases distance, matches the
-known-optimal solution for a convex test case), and the SQLite persistence
-layer (save/retrieve roundtrip).
+known-optimal solution for a convex test case), the SQLite persistence layer
+(save/retrieve roundtrip, connection always closes even on error), and input
+validation (missing columns, non-numeric or out-of-range lat/lon, empty names).
 
 ## Test / demo data
 
@@ -59,7 +60,11 @@ business.
 
 - `route_optimizer/distance.py` — haversine great-circle distance
 - `route_optimizer/optimizer.py` — nearest-neighbor construction + 2-opt local search
-- `route_optimizer/db.py` — SQLite persistence (schema in `spec.md`)
+- `route_optimizer/db.py` — SQLite persistence (schema in `spec.md`); `connect()` is a
+  context-manager wrapper that guarantees the connection closes even on error
+- `route_optimizer/validation.py` — validates uploaded stop data (required
+  columns, numeric/in-range lat/lon, non-empty names), raising a friendly,
+  user-facing error rather than crashing
 - `app.py` — Streamlit dashboard: upload/sample data, side-by-side naive vs.
   optimized route maps (Folium), summary metrics, CSV export, save-to-DB
 
@@ -72,3 +77,7 @@ Nearest-neighbor + 2-opt is a heuristic — it does not guarantee a globally
 optimal route (a deliberate simplicity/speed trade-off, not an oversight).
 Time estimates assume a constant 30 km/h average speed, an MVP assumption,
 not measured real-world data.
+
+## License
+
+MIT — see `LICENSE`.

@@ -1,5 +1,6 @@
 """SQLite persistence layer -- schema matches spec.md."""
 import sqlite3
+from contextlib import contextmanager
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS routes (
@@ -35,6 +36,17 @@ def get_connection(db_path: str = "route_optimizer.db") -> sqlite3.Connection:
     conn = sqlite3.connect(db_path)
     conn.executescript(SCHEMA)
     return conn
+
+
+@contextmanager
+def connect(db_path: str = "route_optimizer.db"):
+    """Context-manager wrapper around get_connection -- guarantees the
+    connection is closed even if an exception is raised while using it."""
+    conn = get_connection(db_path)
+    try:
+        yield conn
+    finally:
+        conn.close()
 
 
 def save_route(
