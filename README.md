@@ -14,14 +14,12 @@ construction + 2-opt local search) and compares it against a naive baseline
 
 ## Status
 
-MVP — built and verified running locally (see below). Not yet deployed to a
-public host. See `../portfolio-engine/projects/logistics-route-optimization/status.md`
-for the current stage.
+MVP — built, tested, and verified running locally. Not yet deployed to a
+public host (e.g. Streamlit Community Cloud) — that's the next real step.
 
 ## Installation
 
 ```bash
-cd portfolio-projects/logistics-route-optimization
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -60,16 +58,13 @@ business.
 
 - `route_optimizer/distance.py` — haversine great-circle distance
 - `route_optimizer/optimizer.py` — nearest-neighbor construction + 2-opt local search
-- `route_optimizer/db.py` — SQLite persistence (schema in `spec.md`); `connect()` is a
+- `route_optimizer/db.py` — SQLite persistence; `connect()` is a
   context-manager wrapper that guarantees the connection closes even on error
 - `route_optimizer/validation.py` — validates uploaded stop data (required
   columns, numeric/in-range lat/lon, non-empty names), raising a friendly,
   user-facing error rather than crashing
 - `app.py` — Streamlit dashboard: upload/sample data, side-by-side naive vs.
   optimized route maps (Folium), summary metrics, CSV export, save-to-DB
-
-Full spec (business case, architecture, roadmap): see
-`../portfolio-engine/projects/logistics-route-optimization/spec.md`.
 
 ## Known limitations
 
